@@ -1,0 +1,71 @@
+/* Standalone, scoped hands-on pages for the research notebook. */
+.exp-root {
+  --exp-ink:#292331; --exp-teal:#236957; --exp-rust:#ad482f;
+  display:grid; min-width:0; gap:9px; color:var(--exp-ink);
+  font:1rem/1.43 N, Nunito, sans-serif;
+  container-type:inline-size;
+}
+.exp-root > * {min-width:0}
+.exp-root .exp-caption {color:#755339; font: .875rem/1.3 M,monospace; letter-spacing:.02em}
+.exp-root .exp-ask {font-size:1.04rem;line-height:1.36}
+.exp-root .exp-controls{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.exp-root .exp-controls button.exp-btn, #card .exp-root .exp-controls button.exp-btn {
+  border:1px solid #c1a977; margin:0; display:inline-flex; gap:4px;
+  min-height:40px; flex:auto; align-items:center; justify-content:center;
+  border-radius:6px; padding:7px 10px; text-align:center;
+  font:inherit; font-size:.9375rem; line-height:1.25; background:#fff9e8;
+  color:var(--exp-ink); cursor:pointer; box-shadow:0 2px #ddc69b;
+}
+.exp-root .exp-controls button.exp-btn:hover, #card .exp-root .exp-controls button.exp-btn:hover {background:#ffe5ae}
+.exp-root .exp-controls button.exp-btn[aria-pressed=true], #card .exp-root .exp-controls button.exp-btn[aria-pressed=true] {
+  background:var(--exp-teal);border-color:#185344;color:#fff9e8;box-shadow:0 2px #173f34
+}
+.exp-root :focus-visible {outline:3px solid #c45c31; outline-offset:2px}
+.exp-root .exp-board {
+  background:#f7ecd0; border:1px solid #decaa6; color:var(--exp-ink);
+  border-radius:8px; padding:12px 14px; margin:4px 0 10px;
+}
+.exp-root .exp-board:last-child{margin-bottom:0}
+.exp-root .exp-answer {min-width:0;line-height:1.45}
+.exp-root .exp-plot {display:block;width:100%;margin:0 auto 6px;max-width:390px}
+.exp-root .exp-metric, .exp-root .exp-ticket {
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;justify-content:space-between
+}
+.exp-root .exp-metric + .exp-metric {margin-top:5px}
+.exp-root .exp-board strong, .exp-root output {color:var(--exp-teal);font:1rem/1.4 M,monospace}
+.exp-root .exp-metric strong {margin-left:auto}
+.exp-root .exp-answer .risk {color:#a53824}
+.exp-root .exp-track,.exp-root .exp-ten {height:12px; margin-top:5px}
+.exp-root .exp-track:not(:last-child),.exp-root .exp-ten:not(:last-child) {margin-bottom:10px}
+.exp-root .exp-track {background:#ded3b6; overflow:hidden; border-radius:2px}
+.exp-root .exp-track div {background:var(--exp-teal);height:100%}
+.exp-root .exp-track .hotbar,.exp-root .exp-ten .hit {background:#b84930}
+.exp-root .exp-ten {display:grid; grid-template-columns:repeat(10,1fr);gap:4px}
+.exp-root .exp-ten i{background:#dbd2b9;border-radius:2px}
+.exp-root .exp-slip {background:#fffaf0;box-shadow:0 2px #dfc7a2; border-radius:2px}
+.exp-root .exp-ticket {font: .875rem/1.5 M,monospace; border-bottom:1px dashed #b29d79; padding-bottom:6px; margin-bottom:9px; color:#8d3f25}
+.exp-root .exp-slider {margin-top:3px;display:grid;grid-template-columns:1fr auto;align-items:center}
+.exp-root .exp-controls + .exp-slider {margin-top:12px}
+.exp-root .exp-slider input {display:block;width:100%; min-width:0;grid-column:1/-1; margin:0; padding:0; height:30px; accent-color:var(--exp-teal); cursor:pointer}
+.exp-root .exp-split {display:grid; grid-template-columns:repeat(3,1fr);gap:5px; margin:4px 0 12px}
+.exp-root .exp-signer {background:#e2edda; border:1px solid #9cac91; color:#244c40; padding:8px 0; border-radius:6px; text-align:center;font-size:.875rem}
+.exp-root .exp-signer strong {display:block;font:1.25rem M,monospace}
+.exp-root .exp-signer.hold {background:#ffe3ba;color:#863c22;border:1px dashed currentColor}
+.exp-root .exp-terminal {padding:9px; margin-bottom:10px; border-radius:5px; font:.9375rem/1.6 M,monospace; color:#c0efcb; background:#233732}
+.exp-root .exp-tip {margin:0; padding-top:7px; color:#325b50; font:1rem/1.45 N,Nunito,sans-serif}
+.exp-root .exp-tip summary {display:flex; align-items:center; gap:9px; cursor:pointer; min-height:32px; width:max-content;max-width:100%;font-size:.9375rem;color:var(--exp-teal);margin:0}
+.exp-root .exp-tip[open] summary {margin-bottom:6px}
+.exp-root .exp-tip summary::after {content:'+';font:1.15rem M,monospace}
+.exp-root .exp-tip[open] summary::after {content:'−'}
+.exp-root .exp-tip summary::-webkit-details-marker{display:none}
+.exp-root .exp-tip svg {width:35px;display:block}
+@container(max-width:320px){
+  .exp-root .exp-board {padding:10px}
+  .exp-root .exp-controls button.exp-btn, #card .exp-root .exp-controls button.exp-btn {font-size:.875rem;padding:6px}
+  .exp-root .exp-ticket, .exp-root .exp-metric strong {font-size:.875rem}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .exp-root .exp-ten i, .exp-root .exp-track div {animation:exp-reveal .22s ease-out;transform-origin:left}
+  .exp-root .exp-tip summary:hover svg {transform:translateY(-2px)}
+}
+@keyframes exp-reveal {from{transform:scaleX(.4);opacity:.65}to{transform:scaleX(1);opacity:1}}
