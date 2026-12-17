@@ -40,7 +40,7 @@ const spots=[
 [['Lost in Injection',39,53,12,13,0],['Leash Privileges',57,47,7,13,1],['Godwit Migration',56,22,7,13,2],['DoigtsBavards',78,19,5.5,10,3],['Shellter',82,46,6,16,4],['Pulse Check',88,54,7,12,5],['NextFlix',53,60,7,10,6],
 ['Desk',60,63,14,13,'desk'],['Reading nook',71,29,11,9,'books'],['WANTED',65.85,48.09,9.96,11.8,'contact'],['Pip',74,63,5,7,'pip'],['Siamese cat',83,79,8,9,'cat'],['Mountain trail',34,81,10,10,'hike'],['Cappuccino',60,66,4,5,'coffee']],
 [['FatiOS',0,0,35,49,'os',1],['Cappuccino',39,18,18,23,'coffee'],['Moroccan tea',62,3,36,37,'tea'],['My badge',2,55,26,43,'about',1],['My journal',29,46,54,46,'journal',1],['Pip',83,80,17,20,'pip']]]
-const phone=matchMedia('(max-width:760px)')
+const phone=matchMedia('(max-width:760px) and (orientation:portrait), (max-width:1024px) and (max-aspect-ratio:4/5)')
 const coords=[[13,70,19,8],[39,67,10,6],[38,54,9,7],[66,51,10,7],[73,67,9,10],[82,70,11,6],[34,74,9,5],[49,77,13,6],[51,55,14,7],[51.08,67.3,13.89,6.25],[62,75,7,5],[75,84,12,6],[3,86,17,10],[43,77,6,6]]
 phone.addEventListener('change',()=>scene(room,true))
 let night=readPreference('labNight')==='true',audio,loop,playing=false,beat=0

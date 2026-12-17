@@ -59,7 +59,7 @@ const skills=['LLM evaluation · Prompt injection|Évaluation des LLM · Injecti
 const names=['Lost in Injection','Leash Privileges','Godwit Migration','DoigtsBavards','Shellter','Pulse Check','NextFlix']
 const tags=['AI security|Sécurité IA','In progress|En cours','Data science','Computer vision|Vision','Systems|Systèmes','Cybersecurity|Cybersécurité','Databases|Bases de données']
 const paths=['Lost_In_Injection','','godwit-migration','DoigtsBavards','shellter','pulse-check','NextFlix']
-const cv='<a download href="Fatiha-Moltif.pdf">CV (FR)</a>'
+const cv='<a download href="Fatiha-Moltif.pdf?v=2">CV (FR)</a>'
 function thumb(i){return '<span aria-hidden="true" class="pic '+(i>=4?'second':'')+'" style="background-position:'+(i%2?'99%':'1%')+' '+(i%4>1?'99%':'1%')+'"></span>'}
 function rows(ids,skill=false){
  return ids.map(i=>'<button class="row" data-a="'+(skill?'read'+i+'2':i)+'">'+thumb(i)+'<span><b>'+(skill?words(skills[i]):names[i])+'</b><small>'+(skill?names[i]:words(tags[i]))+'</small></span></button>').join('')
